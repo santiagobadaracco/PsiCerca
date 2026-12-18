@@ -31,10 +31,22 @@
      * =====================================================
      */
 
+    /* Diferenciar "Iniciar sesión" del CTA principal en el header */
+    .navlinks a.nav-login {
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background .2s ease;
+    }
+
+    .navlinks a.nav-login:hover {
+      background: var(--soft);
+    }
+
     .home-hero {
       padding: 80px 0 70px;
     }
-
 
     .hero-grid {
       display: grid;
@@ -47,7 +59,6 @@
       align-items: center;
     }
 
-
     .hero-copy h1 {
       font-size: clamp(42px, 6vw, 72px);
       line-height: .98;
@@ -55,14 +66,12 @@
       margin: 14px 0 24px;
     }
 
-
     .hero-copy > p {
       max-width: 650px;
       font-size: 19px;
       line-height: 1.65;
       color: var(--muted);
     }
-
 
     .hero-card {
       background: var(--soft);
@@ -72,14 +81,12 @@
       box-shadow: 0 20px 50px rgba(0,0,0,.06);
     }
 
-
     .searchbox {
       background: white;
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 22px;
     }
-
 
     .actions {
       display: flex;
@@ -88,7 +95,6 @@
       margin-top: 30px;
     }
 
-
     .trust-row {
       display: flex;
       gap: 20px;
@@ -96,30 +102,25 @@
       margin-top: 28px;
     }
 
-
     .trust-item {
       color: var(--muted);
       font-size: 14px;
     }
 
-
     .trust-item strong {
       color: var(--text);
     }
-
 
     .section-intro {
       max-width: 720px;
       margin-bottom: 38px;
     }
 
-
     .section-intro p {
       color: var(--muted);
       font-size: 17px;
       line-height: 1.65;
     }
-
 
     .feature-grid {
       display: grid;
@@ -129,14 +130,12 @@
       gap: 20px;
     }
 
-
     .feature-card {
       padding: 28px;
       border: 1px solid var(--line);
       border-radius: 22px;
       background: white;
     }
-
 
     .feature-number {
       width: 38px;
@@ -155,18 +154,15 @@
       margin-bottom: 20px;
     }
 
-
     .feature-card h3 {
       margin-bottom: 10px;
     }
-
 
     .feature-card p {
       color: var(--muted);
       line-height: 1.6;
       margin: 0;
     }
-
 
     .steps {
       display: grid;
@@ -176,13 +172,11 @@
       gap: 20px;
     }
 
-
     .step {
       padding: 30px;
       background: var(--soft);
       border-radius: 22px;
     }
-
 
     .step strong {
       display: block;
@@ -193,11 +187,9 @@
       text-transform: uppercase;
     }
 
-
     .step h3 {
       margin-bottom: 10px;
     }
-
 
     .step p {
       color: var(--muted);
@@ -205,11 +197,53 @@
       margin: 0;
     }
 
-
+    /* Sección de herramientas profesionales */
     .professional-section {
       background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
+    .pro-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .pro-tool-card {
+      padding: 24px;
+      border-radius: 20px;
+      background: white;
+      border: 1px solid var(--line);
+    }
+
+    .pro-tool-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .pro-tool-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -.3px;
+    }
+
+    .pro-tool-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
 
     .pro-grid {
       display: grid;
@@ -219,25 +253,40 @@
       gap: 20px;
     }
 
-
     .pro-cta {
       padding: 30px;
       border-radius: 24px;
       background: white;
       border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
     }
 
+    .pro-cta.is-featured {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+      box-shadow: 0 14px 35px rgba(0, 0, 0, .05);
+    }
+
+    .pro-cta h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -.4px;
+    }
 
     .pro-cta p {
       color: var(--muted);
       line-height: 1.6;
+      margin: 0 0 22px;
     }
 
+    .pro-cta .btn {
+      margin-top: auto;
+      align-self: flex-start;
+    }
 
     .home-professionals {
       margin-top: 34px;
     }
-
 
     .home-professionals-grid {
       display: grid;
@@ -247,14 +296,23 @@
       gap: 20px;
     }
 
-
+    /* Tarjetas de profesionales en el home: todas de la misma altura */
     .home-pro-card {
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 24px;
       background: white;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
 
+    .home-pro-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .06);
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
 
     .home-pro-top {
       display: flex;
@@ -263,7 +321,6 @@
       margin-bottom: 18px;
     }
 
-
     .home-pro-photo {
       width: 58px;
       height: 58px;
@@ -271,7 +328,6 @@
       border-radius: 50%;
       object-fit: cover;
     }
-
 
     .home-pro-avatar {
       width: 58px;
@@ -289,45 +345,46 @@
       font-weight: 800;
     }
 
-
     .home-pro-card h3 {
       margin: 0 0 4px;
       font-size: 18px;
     }
 
-
     .home-pro-card .small {
       margin: 0;
     }
 
-
-    .home-pro-card p {
+    .home-pro-bio {
       color: var(--muted);
       line-height: 1.55;
+      margin: 0 0 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
+    .home-pro-card .btn {
+      margin-top: auto;
+    }
 
     .faq-list {
       max-width: 820px;
     }
-
 
     .faq-item {
       border-top: 1px solid var(--line);
       padding: 22px 0;
     }
 
-
     .faq-item:last-child {
       border-bottom: 1px solid var(--line);
     }
-
 
     .faq-item h3 {
       margin: 0 0 8px;
       font-size: 18px;
     }
-
 
     .faq-item p {
       margin: 0;
@@ -335,18 +392,15 @@
       line-height: 1.65;
     }
 
-
     .final-cta {
       text-align: center;
       padding: 80px 20px;
     }
 
-
     .final-cta h2 {
       max-width: 700px;
       margin: 0 auto 18px;
     }
-
 
     .final-cta p {
       max-width: 620px;
@@ -356,7 +410,6 @@
       line-height: 1.6;
     }
 
-
     @media (max-width: 850px) {
 
       .hero-grid {
@@ -364,18 +417,20 @@
         gap: 35px;
       }
 
-
       .feature-grid,
       .steps,
-      .home-professionals-grid {
+      .home-professionals-grid,
+      .pro-tools-grid {
         grid-template-columns: 1fr;
       }
-
 
       .pro-grid {
         grid-template-columns: 1fr;
       }
 
+      .pro-cta .btn {
+        width: 100%;
+      }
 
       .home-hero {
         padding: 55px 0;
@@ -383,18 +438,15 @@
 
     }
 
-
     @media (max-width: 600px) {
 
       .hero-copy h1 {
         letter-spacing: -1.8px;
       }
 
-
       .actions .btn {
         width: 100%;
       }
-
 
       .hero-card {
         padding: 18px;
@@ -425,7 +477,6 @@
       Psi<span>Cerca</span>
     </a>
 
-
     <nav class="navlinks">
 
       <a href="#como">
@@ -442,7 +493,7 @@
 
       <a
         href="login.html"
-        class="navcta"
+        class="nav-login"
       >
         Iniciar sesión
       </a>
@@ -477,7 +528,6 @@
 
     <div class="hero-grid">
 
-
       <!-- TEXTO -->
 
       <div class="hero-copy">
@@ -490,7 +540,6 @@
 
         </div>
 
-
         <h1>
 
           Encontrá un profesional de salud mental
@@ -500,7 +549,6 @@
 
         </h1>
 
-
         <p>
 
           PsiCerca te ayuda a encontrar profesionales
@@ -509,7 +557,6 @@
           trabajan.
 
         </p>
-
 
         <div class="actions">
 
@@ -522,7 +569,6 @@
 
           </a>
 
-
           <a
             href="registro.html"
             class="btn secondary"
@@ -533,7 +579,6 @@
           </a>
 
         </div>
-
 
         <div class="trust-row">
 
@@ -559,7 +604,6 @@
 
       </div>
 
-
       <!-- TARJETA DE BÚSQUEDA -->
 
       <div class="hero-card">
@@ -569,7 +613,6 @@
           <small>
             BUSCÁ TU PROFESIONAL
           </small>
-
 
           <div
             style="
@@ -586,7 +629,6 @@
 
           </div>
 
-
           <p
             style="
               margin:8px 0 18px;
@@ -601,7 +643,6 @@
 
           </p>
 
-
           <a
             href="profesionales.html"
             class="btn primary"
@@ -613,7 +654,6 @@
           </a>
 
         </div>
-
 
         <div
           style="
@@ -635,7 +675,6 @@
         </div>
 
       </div>
-
 
     </div>
 
@@ -661,11 +700,9 @@
         Directorio
       </div>
 
-
       <h2>
         Profesionales que ya están en PsiCerca
       </h2>
-
 
       <p>
 
@@ -677,7 +714,6 @@
 
     </div>
 
-
     <div
       id="homeProfessionals"
       class="home-professionals"
@@ -688,7 +724,6 @@
       </div>
 
     </div>
-
 
     <div
       style="
@@ -736,11 +771,9 @@
         Para pacientes
       </div>
 
-
       <h2>
         ¿Estás buscando un psicólogo?
       </h2>
-
 
       <p
         style="
@@ -757,7 +790,6 @@
         y población con la que trabajan.
 
       </p>
-
 
       <a
         href="profesionales.html"
@@ -792,11 +824,9 @@
         Cómo funciona
       </div>
 
-
       <h2>
         Encontrar un profesional puede ser más simple.
       </h2>
-
 
       <p>
 
@@ -808,9 +838,7 @@
 
     </div>
 
-
     <div class="steps">
-
 
       <div class="step">
 
@@ -832,7 +860,6 @@
 
       </div>
 
-
       <div class="step">
 
         <strong>
@@ -852,7 +879,6 @@
         </p>
 
       </div>
-
 
       <div class="step">
 
@@ -874,7 +900,6 @@
 
       </div>
 
-
     </div>
 
   </div>
@@ -886,9 +911,7 @@
      PARA PROFESIONALES
      ===================================================== -->
 
-<section
-  class="section professional-section"
->
+<section class="section professional-section" id="herramientas-profesionales">
 
   <div class="container">
 
@@ -898,81 +921,72 @@
         Para profesionales
       </div>
 
-
       <h2>
-        ¿Sos psicólogo/a?
+        Herramientas claras para mostrar tu práctica.
       </h2>
 
-
       <p>
-
-        Creá tu cuenta profesional y armá un perfil
-        para que las personas puedan conocer tu
-        práctica y contactarte.
-
+        Gestioná tu perfil profesional en un solo lugar, con información
+        ordenada para que los consultantes te encuentren según tu enfoque
+        y modalidad de atención.
       </p>
 
     </div>
 
+    <div class="pro-tools-grid">
+
+      <div class="pro-tool-card">
+        <div class="pro-tool-badge">01</div>
+        <h3>Perfil público estructurado</h3>
+        <p>
+          Presentá tu formación, matrícula, orientación clínica,
+          población y zonas de atención en una ficha limpia y compartible.
+        </p>
+      </div>
+
+      <div class="pro-tool-card">
+        <div class="pro-tool-badge">02</div>
+        <h3>Visibilidad por filtros</h3>
+        <p>
+          Tu perfil aparece cuando las personas filtran por modalidad
+          (online o presencial), ubicación y especialidad.
+        </p>
+      </div>
+
+      <div class="pro-tool-card">
+        <div class="pro-tool-badge">03</div>
+        <h3>Control total de publicación</h3>
+        <p>
+          Editá tus datos cuando quieras y elegí en todo momento si tu
+          perfil está público o pausado desde tu panel.
+        </p>
+      </div>
+
+    </div>
 
     <div class="pro-grid">
 
-
-      <div class="pro-cta">
-
-        <h3>
-          Creá tu perfil
-        </h3>
-
-
+      <div class="pro-cta is-featured">
+        <h3>Creá tu perfil profesional</h3>
         <p>
-
-          Completá tus datos profesionales,
-          matrícula, orientación, modalidad,
-          población y zonas de atención.
-
+          Completá tus datos de atención y empezá a formar parte del
+          directorio público de PsiCerca.
         </p>
-
-
-        <a
-          href="registro.html"
-          class="btn primary"
-        >
-
+        <a href="registro.html" class="btn primary">
           Crear cuenta profesional
-
         </a>
-
       </div>
-
 
       <div class="pro-cta">
-
-        <h3>
-          ¿Ya tenés una cuenta?
-        </h3>
-
-
+        <h3>¿Ya tenés una cuenta?</h3>
         <p>
-
-          Ingresá a tu panel para actualizar
-          tu información y administrar la
-          publicación de tu perfil.
-
+          Ingresá a tu panel para actualizar tu información, modificar
+          tu disponibilidad o administrar la visibilidad de tu perfil.
         </p>
-
-
-        <a
-          href="login.html"
-          class="btn secondary"
-        >
-
+        <a href="login.html" class="btn secondary">
           Iniciar sesión
-
         </a>
-
       </div>
-
 
     </div>
 
@@ -998,16 +1012,13 @@
         Preguntas frecuentes
       </div>
 
-
       <h2>
         Algunas respuestas antes de empezar.
       </h2>
 
     </div>
 
-
     <div class="faq-list">
-
 
       <div class="faq-item">
 
@@ -1024,7 +1035,6 @@
 
       </div>
 
-
       <div class="faq-item">
 
         <h3>
@@ -1039,7 +1049,6 @@
         </p>
 
       </div>
-
 
       <div class="faq-item">
 
@@ -1056,7 +1065,6 @@
         </p>
 
       </div>
-
 
       <div class="faq-item">
 
@@ -1075,7 +1083,6 @@
 
       </div>
 
-
       <div class="faq-item">
 
         <h3>
@@ -1090,7 +1097,6 @@
         </p>
 
       </div>
-
 
     </div>
 
@@ -1111,11 +1117,9 @@
       PsiCerca
     </div>
 
-
     <h2>
       Empezá a buscar tu profesional.
     </h2>
-
 
     <p>
 
@@ -1124,7 +1128,6 @@
       tus necesidades.
 
     </p>
-
 
     <a
       href="profesionales.html"
@@ -1167,7 +1170,6 @@
 
       </div>
 
-
       <div>
 
         <a href="login.html">
@@ -1195,7 +1197,6 @@
 
 <script>
 
-
 /*
  * =====================================================
  * CARGAR PROFESIONALES EN EL HOME
@@ -1204,24 +1205,19 @@
 
 async function loadHomeProfessionals() {
 
-
   const box =
     document.getElementById(
       'homeProfessionals'
     );
 
-
   if (!box) {
     return;
   }
 
-
   try {
-
 
     const sb =
       requireSupabase();
-
 
     const {
       data: profiles,
@@ -1247,11 +1243,9 @@ async function loadHomeProfessionals() {
         true
       );
 
-
     if (error) {
       throw error;
     }
-
 
     /*
      * =====================================================
@@ -1265,7 +1259,6 @@ async function loadHomeProfessionals() {
           () => Math.random() - 0.5
         )
         .slice(0, 3);
-
 
     if (
       !randomProfiles.length
@@ -1286,13 +1279,11 @@ async function loadHomeProfessionals() {
 
     }
 
-
     box.innerHTML = `
 
       <div class="home-professionals-grid">
 
         ${randomProfiles.map(profile => {
-
 
           const initials =
 
@@ -1311,7 +1302,6 @@ async function loadHomeProfessionals() {
               .join('')
 
               .toUpperCase();
-
 
           const photo =
 
@@ -1342,7 +1332,6 @@ async function loadHomeProfessionals() {
 
               `;
 
-
           const chips = [
 
             profile.orientation,
@@ -1369,16 +1358,13 @@ async function loadHomeProfessionals() {
 
             .join('');
 
-
           return `
 
             <article class="home-pro-card">
 
-
               <div class="home-pro-top">
 
                 ${photo}
-
 
                 <div>
 
@@ -1390,7 +1376,6 @@ async function loadHomeProfessionals() {
                     )}
 
                   </h3>
-
 
                   <p class="small">
 
@@ -1413,7 +1398,6 @@ async function loadHomeProfessionals() {
 
               </div>
 
-
               ${
                 chips
 
@@ -1433,8 +1417,7 @@ async function loadHomeProfessionals() {
                   : ''
               }
 
-
-              <p>
+              <p class="home-pro-bio">
 
                 ${escapeHTML(
                   profile.bio ||
@@ -1442,7 +1425,6 @@ async function loadHomeProfessionals() {
                 )}
 
               </p>
-
 
               <a
                 href="profesional.html?id=${encodeURIComponent(
@@ -1455,11 +1437,9 @@ async function loadHomeProfessionals() {
 
               </a>
 
-
             </article>
 
           `;
-
 
         }).join('')}
 
@@ -1467,15 +1447,12 @@ async function loadHomeProfessionals() {
 
     `;
 
-
   } catch (error) {
-
 
     console.error(
       'Error cargando profesionales del inicio:',
       error
     );
-
 
     box.innerHTML = `
 
@@ -1492,7 +1469,6 @@ async function loadHomeProfessionals() {
 
 }
 
-
 /*
  * =====================================================
  * INICIALIZACIÓN
@@ -1500,7 +1476,6 @@ async function loadHomeProfessionals() {
  */
 
 loadHomeProfessionals();
-
 
 </script>
 
